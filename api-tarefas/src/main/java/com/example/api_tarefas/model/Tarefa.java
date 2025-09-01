@@ -1,6 +1,8 @@
 package com.example.api_tarefas.model;
 
 import jakarta.persistence.*;
+import org.springframework.format.annotation.DateTimeFormat;
+
 import java.time.LocalDate;
 
 @Entity
@@ -14,10 +16,11 @@ public class Tarefa {
     @Column(name = "nome", nullable = false, length = 255)
     private String nome;
 
-    @Column(name = "data_entrega", nullable = false)
+    @Column(name = "data_entrega", nullable = false, columnDefinition = "DATE")
+    @DateTimeFormat(iso= DateTimeFormat.ISO.DATE)
     private LocalDate dataEntrega;
 
-    @Column(name = "responsavel", nullable = false, length = 255)
+    @Column(name = "responsavel", nullable = false, length = 60)
     private String responsavel;
 
     public Tarefa() {
